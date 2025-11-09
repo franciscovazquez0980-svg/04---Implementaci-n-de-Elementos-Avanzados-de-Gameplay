@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dp1wxyuwdklty"
+path="res://.godot/imported/Doom OST - E1M1 - At Dooms Gate.ogg-07dc10b24b221bf1a4b19443be74b5e2.oggvorbisstr"
+
+[deps]
+
+source_file="res://scripts/Doom OST - E1M1 - At Dooms Gate.ogg"
+dest_files=["res://.godot/imported/Doom OST - E1M1 - At Dooms Gate.ogg-07dc10b24b221bf1a4b19443be74b5e2.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

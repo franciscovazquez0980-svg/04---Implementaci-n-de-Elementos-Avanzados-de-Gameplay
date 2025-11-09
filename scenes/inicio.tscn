@@ -1,0 +1,75 @@
+[gd_scene load_steps=5 format=3 uid="uid://cypao4667tduc"]
+
+[ext_resource type="Script" uid="uid://dr54055aobrpd" path="res://scripts/inicio.gd" id="1_htw3k"]
+[ext_resource type="Texture2D" uid="uid://bn7fsgkys2tj0" path="res://items/Decoracion/PortadaDOOM.png" id="2_7e6sy"]
+[ext_resource type="Texture2D" uid="uid://s5e0cwx0mgn6" path="res://items/Decoracion/Titulo.png" id="3_x8a4r"]
+[ext_resource type="AudioStream" uid="uid://dp1wxyuwdklty" path="res://scripts/Doom OST - E1M1 - At Dooms Gate.ogg" id="4_xagyt"]
+
+[node name="Inicio" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_htw3k")
+
+[node name="fondo" type="Sprite2D" parent="."]
+position = Vector2(961, 540)
+scale = Vector2(1.4984375, 1.4944444)
+texture = ExtResource("2_7e6sy")
+
+[node name="titulo" type="Sprite2D" parent="."]
+position = Vector2(647, 138.00002)
+scale = Vector2(1.2589148, 1.7812499)
+texture = ExtResource("3_x8a4r")
+
+[node name="NuevaPartidaButton" type="Button" parent="."]
+modulate = Color(1, 1, 0, 1)
+layout_mode = 0
+offset_left = 480.0
+offset_top = 255.0
+offset_right = 769.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 41
+text = "Nueva Partida"
+
+[node name="CargarPartidaButton" type="Button" parent="."]
+modulate = Color(0, 1, 0, 1)
+layout_mode = 0
+offset_left = 488.0
+offset_top = 340.0
+offset_right = 765.0
+offset_bottom = 403.0
+theme_override_font_sizes/font_size = 40
+text = "CargarPartida"
+
+[node name="OpcionesButton" type="Button" parent="."]
+modulate = Color(0, 1, 1, 1)
+layout_mode = 0
+offset_left = 529.0
+offset_top = 412.0
+offset_right = 717.0
+offset_bottom = 475.0
+theme_override_font_sizes/font_size = 40
+text = "Opciones"
+
+[node name="SalirButton" type="Button" parent="."]
+modulate = Color(1, 0.2627451, 0.015686275, 1)
+layout_mode = 0
+offset_left = 564.0
+offset_top = 495.0
+offset_right = 657.0
+offset_bottom = 558.0
+theme_override_font_sizes/font_size = 40
+text = "Salir"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_xagyt")
+volume_db = -18.128
+autoplay = true
+
+[connection signal="pressed" from="NuevaPartidaButton" to="." method="_on_nueva_partida_pressed"]
+[connection signal="pressed" from="CargarPartidaButton" to="." method="_on_cargar_partida_pressed"]
+[connection signal="pressed" from="OpcionesButton" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="SalirButton" to="." method="_on_salir_pressed"]

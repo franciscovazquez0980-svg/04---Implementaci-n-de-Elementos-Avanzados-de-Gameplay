@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://bv8mx13etmm2r"]
+
+[ext_resource type="Script" uid="uid://bhg21fhtveef6" path="res://thwomp.gd" id="1_1cgms"]
+[ext_resource type="PackedScene" uid="uid://c1uqgv31jsakw" path="res://Enemigos/aplastador/thwomp.glb" id="2_p5q7u"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lcji6"]
+size = Vector3(13.691406, 16.241943, 7.4962006)
+
+[node name="Thwomp" type="CharacterBody3D"]
+transform = Transform3D(-30, 0, -2.6226833e-06, 0, 30, 0, 2.6226833e-06, 0, -30, 0, 0, 0)
+script = ExtResource("1_1cgms")
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("2_p5q7u")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8552246, 7.6209717, 1.6059189)
+shape = SubResource("BoxShape3D_lcji6")

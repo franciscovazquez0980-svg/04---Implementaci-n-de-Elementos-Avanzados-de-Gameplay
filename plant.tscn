@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://d3t2uy5844ejx"]
+
+[ext_resource type="Script" uid="uid://ddvb341wiuufs" path="res://plant.gd" id="1_mbetm"]
+[ext_resource type="PackedScene" uid="uid://kjs6i62hordj" path="res://Enemigos/imp/mario_bros._-_piranha_plant.glb" id="1_t03al"]
+[ext_resource type="PackedScene" uid="uid://onylkydfc4lv" path="res://proyectil.tscn" id="2_qljma"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mbetm"]
+size = Vector3(3.619995, 5.758911, 3.7810059)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qljma"]
+radius = 19.914152
+
+[node name="plant" type="CharacterBody3D"]
+script = ExtResource("1_mbetm")
+projectile_scene = ExtResource("2_qljma")
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_t03al")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1344256, -0.03646815, 0.14652014)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.109927535, 2.3794553, 0.5900116)
+shape = SubResource("BoxShape3D_mbetm")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_qljma")
+
+[node name="SpawnPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.065594554, 3.2100034, 1.7497044)

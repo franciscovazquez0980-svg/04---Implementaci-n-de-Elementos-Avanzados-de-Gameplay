@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://db7lum6nbi3s2"]
+
+[ext_resource type="PackedScene" uid="uid://exd5rg7prxa5" path="res://items/columna/columna.glb" id="1_e5xnb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kylem"]
+size = Vector3(2.7626343, 13.830505, 2.7808075)
+
+[node name="columna" type="StaticBody3D"]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)
+collision_mask = 3
+
+[node name="Sketchfab_Scene" parent="." instance=ExtResource("1_e5xnb")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13296509, 7.308258, 0.52266693)
+shape = SubResource("BoxShape3D_kylem")

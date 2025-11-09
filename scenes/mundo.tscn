@@ -1,0 +1,149 @@
+[gd_scene load_steps=29 format=3 uid="uid://dx6on842eebmq"]
+
+[ext_resource type="Script" uid="uid://cm6o274uebruv" path="res://scripts/mundo.gd" id="1_5g5eo"]
+[ext_resource type="AudioStream" uid="uid://3pbsbb7l616c" path="res://scripts/Doom Eternal OST - The Only Thing They Fear Is You (Mick Gordon) [Doom Eternal Theme].ogg" id="1_6ba58"]
+[ext_resource type="Script" uid="uid://cbnwh778hmtmp" path="res://addons/zylann.hterrain/hterrain.gd" id="1_57gmc"]
+[ext_resource type="Resource" uid="uid://dckgwfdhx2mlv" path="res://terrain/data.hterrain" id="2_0crsg"]
+[ext_resource type="Script" uid="uid://dd7mu2lwbgi2f" path="res://addons/zylann.hterrain/hterrain_texture_set.gd" id="3_5g5eo"]
+[ext_resource type="Texture2D" uid="uid://c5g0f75cqx1ru" path="res://materials/Rock058_2K-PNG/Rock058_2K-PNG_Color.png" id="4_lwdvv"]
+[ext_resource type="Texture2D" uid="uid://dt1nkdt3x7xg5" path="res://materials/PavingStones080_2K-PNG/PavingStones080_2K-PNG_Color.png" id="5_qobow"]
+[ext_resource type="Texture2D" uid="uid://1pb0ynwkm41y" path="res://materials/Gravel024_2K-PNG/Gravel024_2K-PNG_Color.png" id="6_744hw"]
+[ext_resource type="Texture2D" uid="uid://bc4ehu8gokyg5" path="res://materials/Lava004_2K-PNG/Lava004_2K-PNG_Color.png" id="7_8wx08"]
+[ext_resource type="Texture2D" uid="uid://cd1q3pu5sasp6" path="res://materials/Rock058_2K-PNG/Rock058_2K-PNG_NormalDX.png" id="8_j2eq6"]
+[ext_resource type="Texture2D" uid="uid://dexi27twqy5tu" path="res://materials/PavingStones080_2K-PNG/PavingStones080_2K-PNG_NormalGL.png" id="9_0hui5"]
+[ext_resource type="Texture2D" uid="uid://dk867ux3dj6in" path="res://materials/Gravel024_2K-PNG/Gravel024_2K-PNG_NormalDX.png" id="10_sxlx8"]
+[ext_resource type="Texture2D" uid="uid://ep18i0n6xosd" path="res://materials/Lava004_2K-PNG/Lava004_2K-PNG_NormalDX.png" id="11_wnkqi"]
+[ext_resource type="Texture2D" uid="uid://dt0o7n3k4a011" path="res://Models/NightSkyHDRI004_1K-HDR.exr" id="13_0crsg"]
+[ext_resource type="PackedScene" uid="uid://b87svq8leyeyi" path="res://scenes/coin.tscn" id="15_lwdvv"]
+[ext_resource type="PackedScene" uid="uid://dwpwv6tbmiqas" path="res://scenes/player.tscn" id="16_qobow"]
+[ext_resource type="PackedScene" uid="uid://caogn7ueaxm0r" path="res://scenes/hud.tscn" id="17_744hw"]
+[ext_resource type="PackedScene" uid="uid://cylrcf2esspdm" path="res://cacodemon.tscn" id="18_541k4"]
+[ext_resource type="PackedScene" uid="uid://cxxco8q4fa1f1" path="res://plataforma.tscn" id="19_c1ejn"]
+[ext_resource type="PackedScene" uid="uid://lfcd1aw1tirl" path="res://statua.tscn" id="20_vnytd"]
+[ext_resource type="PackedScene" uid="uid://db7lum6nbi3s2" path="res://columna.tscn" id="21_e6vnd"]
+[ext_resource type="PackedScene" uid="uid://bv8mx13etmm2r" path="res://thwomp.tscn" id="22_2jrhv"]
+[ext_resource type="PackedScene" uid="uid://d3t2uy5844ejx" path="res://plant.tscn" id="23_g6hv0"]
+[ext_resource type="PackedScene" uid="uid://bgea67iput6f3" path="res://gusano.tscn" id="24_y4lqn"]
+
+[sub_resource type="Resource" id="Resource_i7hqc"]
+script = ExtResource("3_5g5eo")
+mode = 0
+textures = [[ExtResource("4_lwdvv"), ExtResource("5_qobow"), ExtResource("6_744hw"), ExtResource("7_8wx08")], [ExtResource("8_j2eq6"), ExtResource("9_0hui5"), ExtResource("10_sxlx8"), ExtResource("11_wnkqi")]]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_5g5eo"]
+panorama = ExtResource("13_0crsg")
+
+[sub_resource type="Sky" id="Sky_lwdvv"]
+sky_material = SubResource("PanoramaSkyMaterial_5g5eo")
+
+[sub_resource type="Environment" id="Environment_qobow"]
+background_mode = 2
+sky = SubResource("Sky_lwdvv")
+
+[node name="Mundo" type="Node3D"]
+script = ExtResource("1_5g5eo")
+
+[node name="HTerrain" type="Node3D" parent="."]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+script = ExtResource("1_57gmc")
+_terrain_data = ExtResource("2_0crsg")
+chunk_size = 64
+collision_enabled = true
+collision_layer = 1
+collision_mask = 1
+shader_type = "Classic4Lite"
+custom_shader = null
+custom_globalmap_shader = null
+texture_set = SubResource("Resource_i7hqc")
+render_layers = 1
+cast_shadow = 1
+shader_params/u_ground_uv_scale = 20
+shader_params/u_depth_blending = true
+shader_params/u_triplanar = null
+shader_params/u_tile_reduction = null
+metadata/_custom_type_script = "uid://cbnwh778hmtmp"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="HTerrain"]
+transform = Transform3D(0.0019687708, -0.028909564, 0.12159507, -0.07748054, 0.09510759, 0.021661991, -0.097418465, -0.075611696, -0.02432398, 241.38197, 97.35095, 48.611725)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_6ba58")
+volume_db = -36.512
+autoplay = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_qobow")
+
+[node name="Coin" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 1022.9442, 41.818985, 2696.0986)
+
+[node name="Coin7" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 1392.4517, 66.37169, 1919.6498)
+
+[node name="Coin8" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 2499.1472, 32.63176, 1235.4648)
+
+[node name="Coin2" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 2694.4966, 61.439888, 2559.7817)
+
+[node name="Coin5" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 3109.7307, -35.32823, 1565.6063)
+
+[node name="Coin6" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 3011.3652, 70.67764, 914.65186)
+
+[node name="Coin4" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 1728.1619, 77.59595, 2923.7485)
+
+[node name="Coin3" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 2193.592, 42.04416, 3469.769)
+
+[node name="Coin9" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 4124.428, 398.91797, 3714.4163)
+
+[node name="Coin10" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 3472.624, 231.49847, 3334.5557)
+
+[node name="Coin11" parent="." instance=ExtResource("15_lwdvv")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 3513.3577, 492.9474, 3956.6816)
+
+[node name="HUD" parent="." instance=ExtResource("17_744hw")]
+
+[node name="cacodemon" parent="." instance=ExtResource("18_541k4")]
+transform = Transform3D(-0.9993768, 0, 0.035300728, 0, 1, 0, -0.035300728, 0, -0.9993768, 3957.602, 382.00027, 1735.5156)
+motion_mode = 1
+point_a_path = NodePath("../Patrulla_Enemigo1_A")
+point_b_path = NodePath("../Patrulla_Enemigo1_B")
+
+[node name="plataforma" parent="." instance=ExtResource("19_c1ejn")]
+transform = Transform3D(140, 0, 0, 0, 140, 0, 0, 0, 140, 4099.092, 1523.055, 3735.6104)
+
+[node name="plataforma2" parent="." instance=ExtResource("19_c1ejn")]
+transform = Transform3D(140, 0, 0, 0, 140, 0, 0, 0, 140, 3563.1304, 1588.4154, 3999.2917)
+
+[node name="plataforma3" parent="." instance=ExtResource("19_c1ejn")]
+transform = Transform3D(140, 0, 0, 0, 140, 0, 0, 0, 140, 3471.094, 1446.7402, 3325.6174)
+
+[node name="player" parent="." instance=ExtResource("16_qobow")]
+transform = Transform3D(-49.876984, 0, -3.5052328, 0, 50, 0, 3.5052328, 0, -49.876984, 1311.3192, 163.16754, 3379.5935)
+
+[node name="statua" parent="." instance=ExtResource("20_vnytd")]
+transform = Transform3D(-7.067945, 0, -299.91672, 0, 299.99997, 0, 299.91672, 0, -7.067945, 1372.7552, 278.3604, 4282.076)
+
+[node name="columna" parent="." instance=ExtResource("21_e6vnd")]
+transform = Transform3D(70.23186, 0, 0, 0, 45.472248, 0, 0, 0, 74.96461, 4259.133, -57.522278, 637.4731)
+
+[node name="Thwomp" parent="." instance=ExtResource("22_2jrhv")]
+transform = Transform3D(-30, 0, -2.6226833e-06, 0, 30, 0, 2.6226833e-06, 0, -30, 2373.6091, 0, 2491.63)
+
+[node name="Patrulla_Enemigo1_A" type="Marker3D" parent="."]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 3970.205, 339.38354, 1543.346)
+
+[node name="Patrulla_Enemigo1_B" type="Marker3D" parent="."]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 3962.0752, 326.75522, 3122.304)
+
+[node name="plant" parent="." instance=ExtResource("23_g6hv0")]
+transform = Transform3D(12.985136, 0, -99.15334, 0, 100, 0, 99.15334, 0, 12.985136, 4312.6665, 548.8002, 670.76654)
+
+[node name="Gusano" parent="." instance=ExtResource("24_y4lqn")]
+transform = Transform3D(300, 0, 0, 0, 300, 0, 0, 0, 300, 3175.683, -1183.3478, 1784.0203)

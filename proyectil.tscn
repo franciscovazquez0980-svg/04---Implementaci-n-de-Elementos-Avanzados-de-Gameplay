@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://onylkydfc4lv"]
+
+[ext_resource type="Script" uid="uid://cmsja3sljep3p" path="res://proyectil.gd" id="1_bg2bl"]
+[ext_resource type="Texture2D" uid="uid://d28mjq64mgapf" path="res://Enemigos/imp/magma_ball_0.png" id="2_etydj"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_etydj"]
+
+[sub_resource type="Skin" id="Skin_oby6o"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oby6o"]
+albedo_texture = ExtResource("2_etydj")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xbkkp"]
+radius = 0.54143584
+
+[node name="Proyectil" type="Area3D"]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+script = ExtResource("1_bg2bl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015035534, 0, 9.307861e-05)
+mesh = SubResource("SphereMesh_etydj")
+skin = SubResource("Skin_oby6o")
+surface_material_override/0 = SubResource("StandardMaterial3D_oby6o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_xbkkp")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
